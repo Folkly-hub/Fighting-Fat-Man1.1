@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Mobile 2.5D Action Game Boilerplate</title>
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/ui.css">
+    <link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+    <!-- Fallback check for direct local file opens (CORS blocks ES6 modules on file://) -->
+    <script>
+        if (window.location.protocol === 'file:') {
+            document.write('<div style="position:fixed;top:0;left:0;width:100%;height:100%;background:#0a0a0e;color:#fff;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;font-family:sans-serif;box-sizing:border-box;">' +
+                '<h2 style="color:#ff3e6c;margin-bottom:15px;font-size:24px;">Local File Protocol Detected (CORS Restriction)</h2>' +
+                '<p style="max-width:600px;line-height:1.6;margin-bottom:20px;color:#8a8a93;">Modern browsers restrict loading ES6 Javascript modules (`type=module`) when files are opened directly from the local file system (via double-clicking or `file://` protocol).</p>' +
+                '<div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);padding:20px;border-radius:8px;max-width:500px;text-align:left;margin-bottom:20px;width:100%;">' +
+                '<p style="font-weight:bold;margin-bottom:10px;color:#00f0ff;">Please launch a local web server in this directory:</p>' +
+                '<p style="margin:5px 0;"><strong>Using Node.js:</strong></p>' +
+                '<pre style="background:#000;padding:8px;border-radius:4px;color:#00ff66;overflow-x:auto;font-family:monospace;margin:5px 0;">npx serve .</pre>' +
+                '<p style="margin:10px 0 5px 0;"><strong>Using Python:</strong></p>' +
+                '<pre style="background:#000;padding:8px;border-radius:4px;color:#00ff66;overflow-x:auto;font-family:monospace;margin:5px 0;">python -m http.server 8000</pre>' +
+                '</div>' +
+                '<p style="font-size:12px;color:#8a8a93;">After running a server, open the printed URL (e.g., http://localhost:5000 or http://localhost:8000) in your browser.</p>' +
+                '</div>');
+        }
+    </script>
+
+    <div id="gameContainer">
+        <!-- Render Canvas Context -->
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- Main UI Overlays -->
+        <div id="uiLayer">
+            <!-- TOP: HP, Overheat status gauges, and Settings triggers -->
+            <div id="hud" style="display: none;">
+                <div class="hud-group">
+                    <div id="hpBar" class="bar-container">
+                        <div class="bar-fill" style="width: 100%;"></div>
+                        <div class="bar-label">HP: 100 / 100</div>
+                    </div>
+                    <div id="overheatBar" class="bar-container">
+                        <div class="bar-fill" style="width: 0%;"></div>
+                        <div class="bar-label">Overheat: 0.0s / 6.0s</div>
+                    </div>
+                </div>
+                
+                <button id="btnPauseTrigger" class="hud-btn">II</button>
+            </div>
+
+            <!-- BOTTOM: Left and Right Virtual Controller Panels -->
+            <div class="control-container">
+                <!-- Left panel: Direction controls and Jump -->
+                <div id="leftController" style="display: none;">
+                    <button id="btnLeft" class="v-btn">&larr;</button>
+                    <button id="btnRight" class="v-btn">&rarr;</button>
+                    <button id="btnJump" class="v-btn">JUMP</button>
+                </div>
+
+                <!-- Right panel: Action attack triggers and Skill Keys -->
+                <div id="rightController" style="display: none;">
+                    <button id="btnAttack" class="v-btn">ATK</button>
+                    <button id="btnX" class="v-btn">X</button>
+                    <button id="btnY" class="v-btn">Y</button>
+                    <button id="btnZ" class="v-btn">Z</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- FULLSCREEN OVERLAYS -->
+        
+        <!-- Main Menu Overlay -->
+        <div id="menuOverlay" class="overlay">
+            <h1 class="overlay-title">Aether Blade</h1>
+            <div class="overlay-menu">
+                <button id="btnPlay" class="menu-btn">Start Game</button>
+                <button id="btnOptions" class="menu-btn">Settings</button>
+            </div>
+        </div>
+
+        <!-- Loading Screen Overlay -->
+        <div id="loadingOverlay" class="overlay">
+            <h2 class="overlay-title">Loading Assets</h2>
+            <div class="spinner"></div>
+            <div class="loading-progress-container">
+                <div id="loadingProgressBar" class="loading-progress-bar"></div>
+            </div>
+        </div>
+
+        <!-- Gameplay Pause Overlay -->
+        <div id="pauseOverlay" class="overlay">
+            <h2 class="overlay-title">Game Paused</h2>
+            <div class="overlay-menu">
+                <button id="btnPauseResume" class="menu-btn">Resume</button>
+                <button id="btnPauseQuit" class="menu-btn">Quit to Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Game Script Entry -->
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
